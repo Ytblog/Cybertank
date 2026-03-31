@@ -39,7 +39,7 @@ cybertank/
 
 ### 1. Clone / download the project
 ```bash
-git clone https://github.com/YOUR_USERNAME/cybertank.git
+git clone https://github.com/ytblog/cybertank.git
 cd cybertank
 ```
 

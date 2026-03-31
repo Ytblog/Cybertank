@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}CYBER TANK – The Shark Tank of Cybersecurity{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <!-- Header -->
+  <header style="text-align:center; padding:40px 20px 16px; animation:fadeIn 0.8s ease both;">
+    <div class="college-name" style="font-family:'Share Tech Mono',monospace;font-size:clamp(10px,1.8vw,13px);letter-spacing:3px;color:rgba(0,245,255,0.55);text-transform:uppercase;margin-bottom:6px;">
+      GH Raisoni College of Engineering &amp; Management, Nagpur
+    </div>
+    <div style="font-family:'Orbitron',monospace;font-size:clamp(10px,1.5vw,11px);letter-spacing:8px;color:rgba(0,245,255,0.35);animation:fadeDown 1s ease 0.2s both;">— PRESENTS —</div>
+  </header>
+
+  <!-- Hero -->
+  <div style="text-align:center; padding:20px 20px 0; animation:fadeIn 1s ease 0.3s both;">
+    <!-- Shield SVG -->
+    <div style="width:100px;height:110px;margin:0 auto 18px;animation:floatShield 4s ease-in-out infinite;">
+      <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;filter:drop-shadow(0 0 20px rgba(0,245,255,0.8)) drop-shadow(0 0 40px rgba(0,102,255,0.5));">
+        <defs>
+          <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#4488ff"/><stop offset="100%" style="stop-color:#0022aa"/>
+          </linearGradient>
+          <linearGradient id="se" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#aaddff"/><stop offset="100%" style="stop-color:#3366cc"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 5 L90 20 L90 55 Q90 85 50 105 Q10 85 10 55 L10 20 Z" fill="url(#sg)" stroke="url(#se)" stroke-width="2"/>
+        <path d="M50 15 L80 27 L80 55 Q80 78 50 94 Q20 78 20 55 L20 27 Z" fill="rgba(0,50,150,0.5)" stroke="rgba(150,200,255,0.4)" stroke-width="1"/>
+        <path d="M28 52 Q35 45 45 48 L55 44 Q65 42 72 50 Q65 52 58 50 L50 54 Q42 58 35 56 Z" fill="rgba(0,245,255,0.9)"/>
+        <path d="M50 48 L53 40 L56 48 Z" fill="rgba(0,245,255,0.7)"/>
+        <path d="M70 50 L75 48 L73 53 Z" fill="rgba(0,245,255,0.5)"/>
+      </svg>
+    </div>
+
+    <div style="font-family:'Orbitron',monospace;font-size:clamp(60px,16vw,120px);font-weight:900;line-height:0.85;background:linear-gradient(180deg,#fff 0%,#a0d8ef 40%,#00aaff 70%,#0044cc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 30px rgba(0,245,255,0.5));">
+      CYBER<br>TANK
+    </div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:clamp(11px,2.5vw,15px);letter-spacing:4px;color:rgba(200,230,255,0.65);margin-top:14px;text-transform:uppercase;">
+      // The Shark Tank of Cybersecurity //
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Live counter -->
+  <div style="text-align:center;padding:10px 0 20px;animation:fadeIn 1s ease 0.6s both;">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:3px;color:rgba(0,245,255,0.5);margin-bottom:6px;">// PARTICIPANTS REGISTERED //</div>
+    <div style="font-family:'Orbitron',monospace;font-size:clamp(28px,6vw,48px);font-weight:900;color:var(--cyan);text-shadow:var(--glow);">{{ total_reg }}</div>
+  </div>
+
+  <!-- Prize Pool -->
+  <div style="text-align:center;padding:10px 20px 24px;animation:fadeIn 1s ease 0.7s both;">
+    <div class="section-title"><span>Prize Pool</span></div>
+    <div class="prize-amount">₹25,000</div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:2px;color:rgba(255,200,0,0.6);margin-top:8px;">+ Certificates for ALL Participants</div>
+  </div>
+
+  <!-- Pitch section -->
+  <div style="text-align:center;padding:0 20px 20px;animation:fadeIn 1s ease 0.8s both;">
+    <div style="font-family:'Orbitron',monospace;font-size:clamp(14px,3.5vw,20px);font-weight:700;color:#fff;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">
+      Pitch Your Cutting-Edge Cybersecurity Ideas
+    </div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:clamp(12px,2.5vw,15px);color:var(--cyan);letter-spacing:1px;">
+      💡 No Coding Required &nbsp;·&nbsp; Just Your Idea, Creativity &amp; Logic
+    </div>
+  </div>
+
+  <!-- Key Details Grid -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:0 20px 20px;animation:fadeIn 1s ease 0.9s both;">
+    {% set details = [
+      ('📅','Event Date','7 &amp; 8 April','Two-day Innovation Battle'),
+      ('📍','Venue','GH Raisoni','College of Engineering &amp; Management, Nagpur'),
+      ('👥','Team Size','2–4 Members','Solo entries also welcome'),
+      ('🏆','Prize Pool','₹25,000','+ Certificates for ALL'),
+      ('🎓','Hosted By','CSE Cyber','B.Tech Cybersecurity Department'),
+      ('⚡','Format','Shark Tank','Pitch · Defend · Win'),
+    ] %}
+    {% for icon,label,val,sub in details %}
+    <div class="cyber-card">
+      <span style="font-size:26px;display:block;margin-bottom:8px;">{{ icon }}</span>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;margin-bottom:5px;">// {{ label }}</div>
+      <div style="font-family:'Orbitron',monospace;font-size:clamp(15px,3vw,19px);font-weight:700;color:#fff;line-height:1.2;">{{ val | safe }}</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:13px;color:rgba(200,230,255,0.55);margin-top:4px;">{{ sub | safe }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Pricing -->
+  <div class="section-title"><span>Entry Fee</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 20px 24px;animation:fadeIn 1s ease 1s both;">
+    {% set plans = [
+      ('Solo','149','1 member',False),
+      ('🔥 Duo','249','2 members',True),
+      ('Team','399','3–4 members',False),
+    ] %}
+    {% for tier,amount,desc,featured in plans %}
+    <div style="border:1px solid rgba(0,245,255,{{ '0.5' if featured else '0.15' }});background:rgba(0,{{ '30,70' if featured else '15,40' }},0.{{ '8' if featured else '7' }});padding:22px 14px;text-align:center;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:all 0.3s;{% if featured %}box-shadow:0 0 20px rgba(0,245,255,0.15);{% endif %}">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:8px;">{{ tier }}</div>
+      <div style="font-family:'Orbitron',monospace;font-size:clamp(22px,5vw,30px);font-weight:900;color:#fff;"><span style="font-size:0.6em;color:var(--cyan);vertical-align:top;margin-top:5px;display:inline-block;">₹</span>{{ amount }}</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:13px;color:rgba(200,230,255,0.5);margin-top:4px;">{{ desc }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Why Participate -->
+  <div class="section-title"><span>Why Participate</span></div>
+  <div style="padding:0 20px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;animation:fadeIn 1s ease 1.1s both;">
+    {% for icon,text in [('🦈','Face the Cyber Sharks'),('🧠','Showcase Creative Thinking'),('🔥','Defend Your Concept Live'),('💸','Win ₹25,000 Prize Pool'),('📜','Certificates for All'),('🚀','No Coding Background Needed')] %}
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:rgba(0,245,255,0.03);border-left:2px solid rgba(0,245,255,0.3);font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;color:rgba(200,230,255,0.8);transition:all 0.3s;">
+      <span style="font-size:18px;flex-shrink:0;">{{ icon }}</span> {{ text }}
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Contacts -->
+  <div class="section-title"><span>Event Coordinators</span></div>
+  <div style="padding:0 20px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;animation:fadeIn 1s ease 1.2s both;">
+    {% for initials,name,phone in [('PK','Parth Kubde','9657742912'),('NG','Nikshay Ghode','9011836304')] %}
+    <div class="cyber-card" style="display:flex;align-items:center;gap:14px;">
+      <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-weight:700;font-size:15px;color:var(--navy);flex-shrink:0;">{{ initials }}</div>
+      <div>
+        <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;color:#fff;">{{ name }}</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--cyan);margin-top:2px;">📞 {{ phone }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="warning-badge">⚠ LIMITED SLOTS — DON'T MISS THIS OPPORTUNITY</div>
+
+  <!-- CTA -->
+  <div style="padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;animation:fadeIn 1s ease 1.3s both;">
+    <a href="{{ url_for('register') }}" class="btn btn-primary"><span>🚀 Register Now</span></a>
+    <a href="{{ url_for('submit_ppt') }}" class="btn btn-secondary">📊 Submit Your PPT</a>
+    <a href="https://chat.whatsapp.com/ByODGJ4W8zDHzKERYY2A1t?mode=hqctcla" target="_blank" class="btn btn-secondary">💬 Join WhatsApp Group</a>
+  </div>
+
+  <div style="text-align:center;padding:16px 20px 30px;font-family:'Orbitron',monospace;font-size:clamp(11px,2.5vw,14px);font-weight:700;color:rgba(0,245,255,0.45);letter-spacing:3px;text-transform:uppercase;animation:pulse 3s ease-in-out infinite;border-top:1px solid rgba(0,245,255,0.08);margin-top:10px;">
+    Pitch Smart · Think Like a Hacker · Defend Like a Pro 🔐
+  </div>
+</div>
+
+<style>
+@keyframes floatShield {
+  0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}
+}
+</style>
+{% endblock %}

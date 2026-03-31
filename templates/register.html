@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}Register – CYBER TANK{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-bottom:50px;">
+  <div class="page-header">
+    <div class="college-name">GH Raisoni College of Engineering &amp; Management</div>
+    <div class="page-title">REGISTER</div>
+    <div class="page-sub">// Secure Your Slot in the Arena //</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Pricing reminder -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px;animation:fadeIn 0.6s ease both;">
+    {% for tier,amount,desc,featured in [('Solo','149','1 member',False),('🔥 Duo','249','2 members',True),('Team','399','3–4 members',False)] %}
+    <div style="text-align:center;padding:14px 10px;border:1px solid rgba(0,245,255,{{ '0.5' if featured else '0.15' }});background:rgba(0,{{ '30,70' if featured else '15,40' }},0.7);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--cyan);">{{ tier }}</div>
+      <div style="font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:#fff;margin:4px 0;"><span style="font-size:0.6em;color:var(--cyan);">₹</span>{{ amount }}</div>
+      <div style="font-size:12px;color:rgba(200,230,255,0.5);font-family:'Rajdhani',sans-serif;">{{ desc }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Form -->
+  <form method="POST" action="{{ url_for('register') }}" id="regForm" style="animation:fadeIn 0.8s ease 0.2s both;">
+
+    <div class="section-title" style="margin-top:0;"><span>Personal Information</span></div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input type="text" name="name" class="form-control" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address *</label>
+        <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Phone Number *</label>
+        <input type="tel" name="phone" class="form-control" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Year of Study *</label>
+        <select name="year" class="form-control" required>
+          <option value="" disabled selected>Select year</option>
+          <option>1st Year</option>
+          <option>2nd Year</option>
+          <option>3rd Year</option>
+          <option>4th Year</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">College Name *</label>
+        <input type="text" name="college" class="form-control" placeholder="Your college / institution" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Department *</label>
+        <input type="text" name="department" class="form-control" placeholder="e.g. CSE, IT, ECE" required>
+      </div>
+    </div>
+
+    <div class="section-title"><span>Team Configuration</span></div>
+
+    <div class="form-group">
+      <label class="form-label">Participation Type *</label>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px;">
+        {% for val,label,price in [('solo','Solo','₹149'),('duo','Duo','₹249'),('team','Team','₹399')] %}
+        <label style="cursor:pointer;">
+          <input type="radio" name="team_type" value="{{ val }}" style="display:none;" {{ 'required' if loop.first else '' }}
+                 onchange="updateTeamFields(this.value)">
+          <div class="team-option" id="opt_{{ val }}" style="border:1px solid rgba(0,245,255,0.2);background:rgba(0,15,40,0.7);padding:14px;text-align:center;transition:all 0.25s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));user-select:none;">
+            <div style="font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:#fff;">{{ label }}</div>
+            <div style="font-family:'Share Tech Mono',monospace;font-size:16px;color:var(--cyan);margin-top:4px;">{{ price }}</div>
+          </div>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Team name (shown for duo/team) -->
+    <div class="form-group" id="teamNameGroup" style="display:none;">
+      <label class="form-label">Team Name</label>
+      <input type="text" name="team_name" class="form-control" placeholder="Your team name">
+    </div>
+
+    <!-- Extra members -->
+    <div id="member2Group" class="form-group" style="display:none;">
+      <label class="form-label">Member 2 – Full Name</label>
+      <input type="text" name="member2" class="form-control" placeholder="Second member's name">
+    </div>
+    <div id="member3Group" class="form-group" style="display:none;">
+      <label class="form-label">Member 3 – Full Name</label>
+      <input type="text" name="member3" class="form-control" placeholder="Third member's name">
+    </div>
+    <div id="member4Group" class="form-group" style="display:none;">
+      <label class="form-label">Member 4 – Full Name</label>
+      <input type="text" name="member4" class="form-control" placeholder="Fourth member's name">
+    </div>
+
+    <div class="section-title"><span>Your Cybersecurity Idea</span></div>
+
+    <div class="form-group">
+      <label class="form-label">Idea / Project Title *</label>
+      <input type="text" name="idea_title" class="form-control" placeholder="Give your idea a catchy title" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Idea Description *</label>
+      <textarea name="idea_desc" class="form-control" rows="4"
+        placeholder="Briefly describe your cybersecurity idea — the problem it solves, your approach, and why it's innovative (100–300 words)" required></textarea>
+      <div class="form-hint">Be concise but compelling. This is your first pitch!</div>
+    </div>
+
+    <div class="section-title"><span>Payment</span></div>
+
+    <div class="cyber-card" style="margin-bottom:20px;">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--cyan);margin-bottom:10px;">// PAYMENT INSTRUCTIONS</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:15px;color:rgba(220,240,255,0.8);line-height:1.7;">
+        1. Pay the entry fee via UPI / NEFT to the coordinators.<br>
+        2. Contact: <strong style="color:var(--cyan);">Parth Kubde – 9657742912</strong> or <strong style="color:var(--cyan);">Nikshay Ghode – 9011836304</strong><br>
+        3. Enter the transaction/payment reference below.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Payment Reference / Transaction ID</label>
+      <input type="text" name="payment_ref" class="form-control" placeholder="UPI transaction ID or reference number">
+      <div class="form-hint">Optional but helps us confirm your registration faster.</div>
+    </div>
+
+    <!-- Fee display -->
+    <div id="feeDisplay" style="text-align:center;margin:20px 0;padding:16px;border:1px solid rgba(0,245,255,0.2);background:rgba(0,20,50,0.5);">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:2px;color:rgba(0,245,255,0.5);">SELECT PARTICIPATION TYPE TO SEE FEE</div>
+    </div>
+
+    <div style="text-align:center;">
+      <button type="submit" class="btn btn-primary" style="padding:16px 60px;font-size:15px;">
+        <span>🚀 Submit Registration</span>
+      </button>
+    </div>
+  </form>
+</div>
+
+<style>
+.team-option.selected {
+  border-color: var(--cyan) !important;
+  background: rgba(0,245,255,0.1) !important;
+  box-shadow: var(--glow);
+}
+</style>
+
+<script>
+const fees = { solo: 149, duo: 249, team: 399 };
+
+function updateTeamFields(type) {
+  // Style options
+  ['solo','duo','team'].forEach(t => {
+    document.getElementById('opt_' + t).classList.toggle('selected', t === type);
+  });
+
+  // Show/hide team fields
+  const show = (id, v) => document.getElementById(id).style.display = v ? '' : 'none';
+  show('teamNameGroup', type !== 'solo');
+  show('member2Group',  type === 'duo' || type === 'team');
+  show('member3Group',  type === 'team');
+  show('member4Group',  type === 'team');
+
+  // Fee display
+  const fee = fees[type];
+  const labels = { solo: 'Solo (1 member)', duo: 'Duo (2 members)', team: 'Team (3–4 members)' };
+  document.getElementById('feeDisplay').innerHTML = `
+    <div style="font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:2px;color:rgba(0,245,255,0.5);margin-bottom:6px;">ENTRY FEE FOR ${labels[type].toUpperCase()}</div>
+    <div style="font-family:'Orbitron',monospace;font-size:32px;font-weight:900;color:var(--cyan);text-shadow:var(--glow);">₹${fee}</div>
+  `;
+}
+</script>
+{% endblock %}

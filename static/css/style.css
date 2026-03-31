@@ -1,0 +1,517 @@
+/* ═══════════════════════════════════════════════════
+   CYBER TANK — Global Stylesheet
+   GH Raisoni College of Engineering & Management
+═══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+:root {
+  --cyan:      #00f5ff;
+  --blue:      #0066ff;
+  --dark-blue: #001133;
+  --navy:      #000d22;
+  --green:     #00ff88;
+  --orange:    #ff8040;
+  --red:       #ff3355;
+  --glow:      0 0 20px rgba(0,245,255,0.6), 0 0 40px rgba(0,102,255,0.3);
+  --glow-strong: 0 0 30px rgba(0,245,255,0.9), 0 0 60px rgba(0,102,255,0.6);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: #e0f4ff;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+  cursor: crosshair;
+  min-height: 100vh;
+}
+
+/* Grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 0;
+  animation: gridMove 20s linear infinite;
+}
+
+/* Scanline */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+@keyframes gridMove {
+  0%   { background-position: 0 0; }
+  100% { background-position: 40px 40px; }
+}
+
+/* ── Layout ──────────────────────────────── */
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container-wide {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Nav ──────────────────────────────────── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(0,13,34,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,245,255,0.12);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+}
+
+.nav-brand {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--cyan);
+  text-decoration: none;
+  letter-spacing: 2px;
+  text-shadow: var(--glow);
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(0,245,255,0.65);
+  text-decoration: none;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  transition: all 0.25s;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--cyan);
+  border-color: rgba(0,245,255,0.35);
+  background: rgba(0,245,255,0.06);
+}
+
+/* ── Page Header ─────────────────────────── */
+.page-header {
+  text-align: center;
+  padding: 50px 20px 30px;
+}
+
+.page-header .college-name {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(10px, 1.8vw, 13px);
+  letter-spacing: 3px;
+  color: rgba(0,245,255,0.55);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.page-header .page-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(28px, 6vw, 52px);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(180deg, #fff 0%, #a0d8ef 40%, #00aaff 75%, #0044cc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(0,245,255,0.4));
+  margin-bottom: 10px;
+}
+
+.page-header .page-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(11px, 2vw, 14px);
+  letter-spacing: 3px;
+  color: rgba(200,230,255,0.55);
+  text-transform: uppercase;
+}
+
+/* ── Divider ──────────────────────────────── */
+.divider {
+  width: 80%;
+  max-width: 600px;
+  height: 1px;
+  margin: 24px auto;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--blue), var(--cyan), transparent);
+  box-shadow: 0 0 12px rgba(0,245,255,0.4);
+}
+
+/* ── Section Titles ───────────────────────── */
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(13px, 2.5vw, 18px);
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 32px 0 16px;
+}
+
+.section-title span {
+  display: inline-block;
+  padding: 0 15px;
+}
+
+.section-title span::before,
+.section-title span::after {
+  content: '//';
+  color: rgba(0,245,255,0.3);
+  margin: 0 8px;
+}
+
+/* ── Cards ────────────────────────────────── */
+.cyber-card {
+  border: 1px solid rgba(0,245,255,0.18);
+  background: rgba(0,20,50,0.55);
+  backdrop-filter: blur(10px);
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.cyber-card:hover {
+  border-color: var(--cyan);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+/* ── Buttons ──────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 32px;
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.btn-primary {
+  background: transparent;
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.btn-primary:hover { color: var(--navy); box-shadow: var(--glow-strong); }
+.btn-primary:hover::before { transform: scaleX(1); }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-secondary {
+  background: rgba(0,245,255,0.06);
+  border: 1px solid rgba(0,245,255,0.3);
+  color: rgba(0,245,255,0.8);
+}
+
+.btn-secondary:hover {
+  background: rgba(0,245,255,0.12);
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(0,245,255,0.2);
+}
+
+.btn-success {
+  background: rgba(0,255,136,0.08);
+  border: 1px solid rgba(0,255,136,0.4);
+  color: var(--green);
+}
+
+.btn-success:hover { background: rgba(0,255,136,0.15); border-color: var(--green); }
+
+.btn-danger {
+  background: rgba(255,51,85,0.08);
+  border: 1px solid rgba(255,51,85,0.35);
+  color: var(--red);
+}
+
+.btn-danger:hover { background: rgba(255,51,85,0.15); border-color: var(--red); }
+
+.btn-sm { padding: 7px 16px; font-size: 11px; }
+
+/* ── Forms ────────────────────────────────── */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.form-control {
+  width: 100%;
+  background: rgba(0,20,50,0.7);
+  border: 1px solid rgba(0,245,255,0.2);
+  color: #e0f4ff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  padding: 11px 15px;
+  outline: none;
+  transition: all 0.25s;
+  -webkit-appearance: none;
+}
+
+.form-control:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0,245,255,0.2);
+  background: rgba(0,30,70,0.8);
+}
+
+.form-control::placeholder { color: rgba(200,230,255,0.3); }
+
+select.form-control option { background: #001133; }
+
+textarea.form-control { resize: vertical; min-height: 90px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 580px) { .form-row { grid-template-columns: 1fr; } }
+
+.form-hint {
+  font-size: 12px;
+  color: rgba(200,230,255,0.4);
+  margin-top: 4px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ── Flash Messages ───────────────────────── */
+.flash-messages { padding: 0 20px; }
+
+.flash {
+  padding: 12px 18px;
+  margin: 8px 0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 1px;
+  border-left: 3px solid;
+  animation: fadeIn 0.4s ease;
+}
+
+.flash-success {
+  background: rgba(0,255,136,0.08);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.flash-error {
+  background: rgba(255,51,85,0.08);
+  border-color: var(--red);
+  color: #ff7799;
+}
+
+.flash-info {
+  background: rgba(0,245,255,0.06);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* ── Particles ────────────────────────────── */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--cyan);
+  border-radius: 50%;
+  animation: particleFloat linear infinite;
+  opacity: 0;
+}
+
+@keyframes particleFloat {
+  0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-20px) scale(1); }
+}
+
+/* ── Warning badge ────────────────────────── */
+.warning-badge {
+  display: table;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,100,0,0.08);
+  border: 1px solid rgba(255,100,0,0.4);
+  color: #ff8040;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 8px 18px;
+  margin: 12px auto;
+  animation: warningPulse 2s ease-in-out infinite;
+}
+
+@keyframes warningPulse {
+  0%, 100% { border-color: rgba(255,100,0,0.25); }
+  50% { border-color: rgba(255,100,0,0.8); box-shadow: 0 0 14px rgba(255,100,0,0.3); }
+}
+
+/* ── Footer ───────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 24px 20px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(0,245,255,0.3);
+  border-top: 1px solid rgba(0,245,255,0.08);
+  margin-top: 40px;
+}
+
+/* ── Status badges ────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.badge-pending  { background: rgba(255,200,0,0.12); border: 1px solid rgba(255,200,0,0.4); color: #ffc000; }
+.badge-confirmed{ background: rgba(0,255,136,0.1);  border: 1px solid rgba(0,255,136,0.4); color: var(--green); }
+.badge-rejected { background: rgba(255,51,85,0.1);  border: 1px solid rgba(255,51,85,0.4); color: var(--red); }
+.badge-reviewed { background: rgba(0,245,255,0.08); border: 1px solid rgba(0,245,255,0.35); color: var(--cyan); }
+.badge-new      { background: rgba(255,100,0,0.1);  border: 1px solid rgba(255,100,0,0.4); color: var(--orange); }
+
+/* ── Misc animations ──────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 1; text-shadow: 0 0 18px rgba(0,245,255,0.5); }
+}
+
+/* ── Responsive nav ───────────────────────── */
+@media (max-width: 650px) {
+  .nav-links { display: none; }
+  nav { justify-content: center; }
+}
+
+/* ── Tables ───────────────────────────────── */
+.cyber-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+}
+
+.cyber-table th {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(0,245,255,0.2);
+  text-align: left;
+  background: rgba(0,30,60,0.5);
+}
+
+.cyber-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(0,245,255,0.06);
+  color: rgba(220,240,255,0.85);
+  vertical-align: middle;
+}
+
+.cyber-table tr:hover td {
+  background: rgba(0,245,255,0.04);
+}
+
+/* ── Prize pool highlight ─────────────────── */
+.prize-amount {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(32px, 7vw, 56px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffd700, #ff8c00, #ff4500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(255,200,0,0.5));
+  animation: prizePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes prizePulse {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(255,200,0,0.4)); }
+  50%       { filter: drop-shadow(0 0 30px rgba(255,200,0,0.8)); }
+}

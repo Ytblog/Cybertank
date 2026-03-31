@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Registration Confirmed – CYBER TANK{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-bottom:50px;text-align:center;">
+  <div style="padding:60px 20px 30px;">
+    <div style="font-size:64px;margin-bottom:16px;animation:fadeIn 0.6s ease both;">✅</div>
+    <div class="page-title">REGISTERED!</div>
+    <div class="page-sub" style="color:var(--green);">// Registration Successful //</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="cyber-card" style="max-width:560px;margin:0 auto 24px;text-align:left;animation:fadeIn 0.8s ease 0.2s both;">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--cyan);margin-bottom:14px;">// REGISTRATION DETAILS</div>
+    <table style="width:100%;border-collapse:collapse;">
+      {% for label, value in [
+        ('Reg ID',   '#' ~ reg.id),
+        ('Name',      reg.name),
+        ('Email',     reg.email),
+        ('Phone',     reg.phone),
+        ('College',   reg.college),
+        ('Dept / Year', reg.department ~ ' · ' ~ reg.year),
+        ('Type',      reg.team_type.title()),
+        ('Team Name', reg.team_name or '—'),
+        ('Idea',      reg.idea_title),
+        ('Status',    reg.status.upper()),
+        ('Entry Fee', '₹' ~ fees[reg.team_type]),
+      ] %}
+      <tr>
+        <td style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:1px;color:rgba(0,245,255,0.5);padding:7px 0;width:140px;">{{ label }}</td>
+        <td style="font-family:'Rajdhani',sans-serif;font-size:15px;color:rgba(220,240,255,0.9);padding:7px 0;">{{ value }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div style="font-family:'Rajdhani',sans-serif;font-size:16px;color:rgba(220,240,255,0.7);max-width:480px;margin:0 auto 30px;line-height:1.7;animation:fadeIn 0.8s ease 0.4s both;">
+    🎉 Your registration has been received! The team will confirm your slot after verifying the payment.
+    Stay connected via the WhatsApp group for updates.
+  </div>
+
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px;animation:fadeIn 0.8s ease 0.5s both;">
+    <a href="{{ url_for('submit_ppt') }}" class="btn btn-primary"><span>📊 Submit Your PPT Now</span></a>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">← Back to Home</a>
+    <a href="https://chat.whatsapp.com/ByODGJ4W8zDHzKERYY2A1t?mode=hqctcla" target="_blank" class="btn btn-secondary">💬 Join WhatsApp Group</a>
+  </div>
+</div>
+{% endblock %}

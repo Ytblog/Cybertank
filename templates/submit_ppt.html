@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Submit PPT – CYBER TANK{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-bottom:50px;">
+  <div class="page-header">
+    <div class="college-name">GH Raisoni College of Engineering &amp; Management</div>
+    <div class="page-title">SUBMIT PPT</div>
+    <div class="page-sub">// Upload Your Presentation //</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Info banner -->
+  <div class="cyber-card" style="margin-bottom:24px;animation:fadeIn 0.6s ease both;">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--cyan);margin-bottom:10px;">// SUBMISSION GUIDELINES</div>
+    <ul style="list-style:none;font-family:'Rajdhani',sans-serif;font-size:15px;color:rgba(220,240,255,0.8);line-height:2;">
+      <li>📁 Accepted formats: <strong style="color:var(--cyan);">.ppt, .pptx, .pdf</strong></li>
+      <li>📏 Maximum file size: <strong style="color:var(--cyan);">50 MB</strong></li>
+      <li>📅 Deadline: <strong style="color:var(--cyan);">6 April 2024, 11:59 PM</strong></li>
+      <li>⚡ You must be registered before submitting your PPT</li>
+      <li>🔒 Submissions are reviewed privately by the panel only</li>
+    </ul>
+  </div>
+
+  <form method="POST" action="{{ url_for('submit_ppt') }}" enctype="multipart/form-data" id="pptForm" style="animation:fadeIn 0.8s ease 0.2s both;">
+
+    <div class="section-title" style="margin-top:0;"><span>Presenter Details</span></div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Team / Presenter Name *</label>
+        <input type="text" name="team_name" class="form-control" placeholder="Your team or presenter name" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Full Name *</label>
+        <input type="text" name="presenter" class="form-control" placeholder="Name of the person submitting" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Email Address *</label>
+        <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number *</label>
+        <input type="tel" name="phone" class="form-control" placeholder="10-digit mobile" pattern="[6-9][0-9]{9}" required>
+      </div>
+    </div>
+
+    <div class="section-title"><span>Presentation Details</span></div>
+
+    <div class="form-group">
+      <label class="form-label">Presentation Title *</label>
+      <input type="text" name="title" class="form-control" placeholder="Title of your cybersecurity idea / project" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Brief Description</label>
+      <textarea name="description" class="form-control" rows="3"
+        placeholder="Optional: A short summary of what your presentation covers"></textarea>
+    </div>
+
+    <div class="section-title"><span>Upload File</span></div>
+
+    <!-- Custom file upload -->
+    <div class="form-group">
+      <label class="form-label">Select PPT / PDF File *</label>
+      <div id="dropZone" style="border:2px dashed rgba(0,245,255,0.3);background:rgba(0,20,50,0.5);padding:40px 20px;text-align:center;transition:all 0.3s;cursor:pointer;position:relative;"
+           onclick="document.getElementById('pptFile').click()"
+           ondragover="event.preventDefault();this.style.borderColor='var(--cyan)';this.style.background='rgba(0,245,255,0.06)';"
+           ondragleave="this.style.borderColor='rgba(0,245,255,0.3)';this.style.background='rgba(0,20,50,0.5)';"
+           ondrop="handleDrop(event)">
+        <div id="dropIcon" style="font-size:40px;margin-bottom:10px;">📁</div>
+        <div id="dropText" style="font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:2px;color:rgba(0,245,255,0.6);">
+          CLICK OR DRAG & DROP YOUR FILE
+        </div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:13px;color:rgba(200,230,255,0.4);margin-top:6px;">
+          .ppt / .pptx / .pdf — max 50 MB
+        </div>
+        <input type="file" id="pptFile" name="ppt_file" accept=".ppt,.pptx,.pdf" required
+               style="display:none;" onchange="handleFileSelect(this)">
+      </div>
+      <div id="fileInfo" style="display:none;margin-top:10px;padding:12px 16px;background:rgba(0,255,136,0.06);border:1px solid rgba(0,255,136,0.3);font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--green);"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:10px;">
+      <button type="submit" class="btn btn-primary" style="padding:16px 60px;font-size:15px;">
+        <span>📤 Upload Presentation</span>
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+function handleFileSelect(input) {
+  const file = input.files[0];
+  if (file) showFile(file);
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').style.borderColor = 'rgba(0,245,255,0.3)';
+  document.getElementById('dropZone').style.background = 'rgba(0,20,50,0.5)';
+  const file = e.dataTransfer.files[0];
+  if (file) {
+    document.getElementById('pptFile').files = e.dataTransfer.files;
+    showFile(file);
+  }
+}
+
+function showFile(file) {
+  const mb = (file.size / 1024 / 1024).toFixed(2);
+  document.getElementById('dropIcon').textContent = '✅';
+  document.getElementById('dropText').textContent = file.name;
+  document.getElementById('dropText').style.color = 'var(--green)';
+  const info = document.getElementById('fileInfo');
+  info.style.display = '';
+  info.textContent = `✓ ${file.name}  ·  ${mb} MB`;
+}
+</script>
+{% endblock %}

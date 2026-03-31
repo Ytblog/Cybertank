@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Admin Login – CYBER TANK{% endblock %}
+
+{% block content %}
+<div style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;">
+  <div style="width:100%;max-width:420px;">
+    <div style="text-align:center;margin-bottom:30px;">
+      <div style="font-size:48px;margin-bottom:12px;">🔐</div>
+      <div style="font-family:'Orbitron',monospace;font-size:24px;font-weight:900;color:var(--cyan);text-shadow:var(--glow);">ADMIN ACCESS</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:3px;color:rgba(0,245,255,0.4);margin-top:6px;">// RESTRICTED ZONE //</div>
+    </div>
+
+    <form method="POST" action="{{ url_for('admin_login') }}" class="cyber-card">
+      <div class="form-group">
+        <label class="form-label">Admin Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Enter admin password" required autofocus>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;">
+        <span>🚀 Access Dashboard</span>
+      </button>
+    </form>
+
+    <div style="text-align:center;margin-top:16px;">
+      <a href="{{ url_for('index') }}" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(0,245,255,0.35);text-decoration:none;">← BACK TO SITE</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

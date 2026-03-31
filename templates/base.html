@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CYBER TANK – GH Raisoni{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-brand" href="{{ url_for('index') }}">⬡ CYBER TANK</a>
+  <ul class="nav-links">
+    <li><a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}class="active"{% endif %}>Home</a></li>
+    <li><a href="{{ url_for('register') }}" {% if request.endpoint == 'register' %}class="active"{% endif %}>Register</a></li>
+    <li><a href="{{ url_for('submit_ppt') }}" {% if request.endpoint == 'submit_ppt' %}class="active"{% endif %}>Submit PPT</a></li>
+    {% if session.get('admin') %}
+    <li><a href="{{ url_for('admin_dashboard') }}" class="active">Admin</a></li>
+    <li><a href="{{ url_for('admin_logout') }}">Logout</a></li>
+    {% endif %}
+  </ul>
+</nav>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-messages container-wide" style="padding-top:12px;">
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">⚡ {{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<!-- Page content -->
+{% block content %}{% endblock %}
+
+<!-- Footer -->
+<footer>
+  © 2024 GH Raisoni College of Engineering &amp; Management, Nagpur &nbsp;|&nbsp;
+  CSE Cyber Department &nbsp;|&nbsp; CYBER TANK Event
+</footer>
+
+<script>
+  // Particles
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay    = (Math.random() * 15) + 's';
+    pc.appendChild(p);
+  }
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

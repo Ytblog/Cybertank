@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+instance/
+*.db
+.env
+static/uploads/ppts/
+*.egg-info/
+dist/
+.DS_Store

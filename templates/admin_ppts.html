@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}PPT Submissions – Admin – CYBER TANK{% endblock %}
+
+{% block content %}
+<div class="container-wide" style="padding-bottom:50px;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 0 20px;">
+    <div>
+      <div style="font-family:'Orbitron',monospace;font-size:clamp(18px,4vw,28px);font-weight:900;color:var(--cyan);">PPT SUBMISSIONS</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(0,245,255,0.4);">{{ ppts|length }} files uploaded</div>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary btn-sm">← Dashboard</a>
+  </div>
+
+  {% if ppts %}
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;">
+    {% for ppt in ppts %}
+    <div class="cyber-card" style="position:relative;">
+
+      <!-- Status indicator -->
+      <div style="position:absolute;top:14px;right:14px;">
+        <span class="badge {{ 'badge-reviewed' if ppt.reviewed else 'badge-new' }}">
+          {{ 'Reviewed' if ppt.reviewed else 'New' }}
+        </span>
+      </div>
+
+      <!-- File icon -->
+      <div style="font-size:36px;margin-bottom:10px;">
+        {{ '📄' if ppt.original_name.endswith('.pdf') else '📊' }}
+      </div>
+
+      <div style="font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;padding-right:80px;">
+        {{ ppt.title }}
+      </div>
+
+      <table style="width:100%;border-collapse:collapse;margin-bottom:14px;">
+        {% for label, value in [
+          ('Team', ppt.team_name),
+          ('Presenter', ppt.presenter),
+          ('Email', ppt.email),
+          ('Phone', ppt.phone),
+          ('File', ppt.original_name),
+          ('Uploaded', ppt.uploaded_at.strftime('%d %b %Y · %H:%M')),
+        ] %}
+        <tr>
+          <td style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:1px;color:rgba(0,245,255,0.45);padding:4px 0;width:90px;">{{ label }}</td>
+          <td style="font-family:'Rajdhani',sans-serif;font-size:14px;color:rgba(220,240,255,0.85);padding:4px 0;word-break:break-all;">{{ value }}</td>
+        </tr>
+        {% endfor %}
+        {% if ppt.description %}
+        <tr>
+          <td style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:1px;color:rgba(0,245,255,0.45);padding:4px 0;vertical-align:top;">Desc</td>
+          <td style="font-family:'Rajdhani',sans-serif;font-size:13px;color:rgba(200,230,255,0.6);padding:4px 0;">{{ ppt.description[:100] }}{{ '...' if ppt.description|length > 100 else '' }}</td>
+        </tr>
+        {% endif %}
+      </table>
+
+      <!-- Notes form -->
+      <form method="POST" action="{{ url_for('review_ppt', ppt_id=ppt.id) }}" style="margin-bottom:10px;">
+        <input type="text" name="notes" placeholder="Add review notes (optional)" value="{{ ppt.notes or '' }}"
+               style="width:100%;background:rgba(0,20,50,0.7);border:1px solid rgba(0,245,255,0.15);color:#e0f4ff;font-family:'Rajdhani',sans-serif;font-size:13px;padding:8px 12px;outline:none;margin-bottom:8px;">
+        <button type="submit" class="btn btn-sm {{ 'btn-secondary' if ppt.reviewed else 'btn-success' }}" style="width:100%;justify-content:center;">
+          {{ '↩ Mark Unreviewed' if ppt.reviewed else '✅ Mark as Reviewed' }}
+        </button>
+      </form>
+
+      <div style="display:flex;gap:8px;">
+        <a href="{{ url_for('download_ppt', ppt_id=ppt.id) }}" class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;">
+          ⬇ Download
+        </a>
+        <form method="POST" action="{{ url_for('delete_ppt', ppt_id=ppt.id) }}"
+              onsubmit="return confirm('Delete this PPT?')" style="flex:1;">
+          <button type="submit" class="btn btn-danger btn-sm" style="width:100%;justify-content:center;">🗑 Delete</button>
+        </form>
+      </div>
+
+      {% if ppt.notes %}
+      <div style="margin-top:10px;padding:8px 12px;background:rgba(0,245,255,0.04);border-left:2px solid rgba(0,245,255,0.3);font-family:'Rajdhani',sans-serif;font-size:13px;color:rgba(200,230,255,0.7);">
+        📝 {{ ppt.notes }}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div style="text-align:center;padding:60px 20px;font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:2px;color:rgba(0,245,255,0.3);">
+    NO PPT SUBMISSIONS YET
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

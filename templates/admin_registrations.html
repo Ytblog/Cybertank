@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Registrations – Admin – CYBER TANK{% endblock %}
+
+{% block content %}
+<div class="container-wide" style="padding-bottom:50px;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 0 20px;">
+    <div>
+      <div style="font-family:'Orbitron',monospace;font-size:clamp(18px,4vw,28px);font-weight:900;color:var(--cyan);">REGISTRATIONS</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(0,245,255,0.4);">{{ regs|length }} records shown</div>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary btn-sm">← Dashboard</a>
+  </div>
+
+  <!-- Filter tabs -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+    {% for s, label in [('all','All'),('pending','Pending'),('confirmed','Confirmed'),('rejected','Rejected')] %}
+    <a href="{{ url_for('admin_registrations', status=s) }}"
+       style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:7px 16px;border:1px solid rgba(0,245,255,{{ '0.6' if status == s else '0.2' }});color:{{ 'var(--cyan)' if status == s else 'rgba(0,245,255,0.5)' }};background:rgba(0,245,255,{{ '0.08' if status == s else '0.02' }});transition:all 0.2s;">
+      {{ label }}
+    </a>
+    {% endfor %}
+  </div>
+
+  {% if regs %}
+  <div style="overflow-x:auto;">
+    <table class="cyber-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>College</th>
+          <th>Type</th>
+          <th>Team / Members</th>
+          <th>Idea</th>
+          <th>Payment Ref</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for reg in regs %}
+        <tr>
+          <td style="color:var(--cyan);font-family:'Share Tech Mono',monospace;font-size:12px;">{{ reg.id }}</td>
+          <td>
+            <strong>{{ reg.name }}</strong><br>
+            <span style="font-size:12px;color:rgba(200,230,255,0.5);">{{ reg.department }} · {{ reg.year }}</span>
+          </td>
+          <td style="font-size:13px;">
+            {{ reg.email }}<br>
+            <span style="color:var(--cyan);font-family:'Share Tech Mono',monospace;">{{ reg.phone }}</span>
+          </td>
+          <td style="font-size:13px;max-width:160px;">{{ reg.college }}</td>
+          <td>
+            <span style="font-family:'Orbitron',monospace;font-size:12px;color:var(--cyan);">{{ reg.team_type.upper() }}</span><br>
+            <span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(255,200,0,0.8);">₹{{ fees[reg.team_type] }}</span>
+          </td>
+          <td style="font-size:13px;max-width:140px;">
+            {% if reg.team_name %}<strong style="color:var(--cyan);">{{ reg.team_name }}</strong><br>{% endif %}
+            {% if reg.member2 %}<span style="color:rgba(200,230,255,0.6);">{{ reg.member2 }}</span><br>{% endif %}
+            {% if reg.member3 %}<span style="color:rgba(200,230,255,0.6);">{{ reg.member3 }}</span><br>{% endif %}
+            {% if reg.member4 %}<span style="color:rgba(200,230,255,0.6);">{{ reg.member4 }}</span>{% endif %}
+          </td>
+          <td style="font-size:13px;max-width:180px;">
+            <strong>{{ reg.idea_title }}</strong><br>
+            <span style="font-size:12px;color:rgba(200,230,255,0.5);">{{ reg.idea_desc[:80] }}{{ '...' if reg.idea_desc|length > 80 else '' }}</span>
+          </td>
+          <td style="font-family:'Share Tech Mono',monospace;font-size:12px;color:rgba(0,245,255,0.7);">{{ reg.payment_ref or '—' }}</td>
+          <td><span class="badge badge-{{ reg.status }}">{{ reg.status }}</span></td>
+          <td style="font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(200,230,255,0.4);">{{ reg.created_at.strftime('%d %b %Y\n%H:%M') }}</td>
+          <td>
+            <div style="display:flex;flex-direction:column;gap:5px;min-width:100px;">
+              <form method="POST" action="{{ url_for('update_reg_status', reg_id=reg.id) }}">
+                <select name="status" onchange="this.form.submit()"
+                  style="background:rgba(0,20,50,0.8);border:1px solid rgba(0,245,255,0.2);color:#e0f4ff;font-family:'Share Tech Mono',monospace;font-size:11px;padding:4px 8px;width:100%;cursor:pointer;outline:none;">
+                  {% for s in ['pending','confirmed','rejected'] %}
+                  <option value="{{ s }}" {{ 'selected' if reg.status == s }}>{{ s.title() }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+              <form method="POST" action="{{ url_for('delete_registration', reg_id=reg.id) }}"
+                    onsubmit="return confirm('Delete registration #{{ reg.id }}?')">
+                <button type="submit" class="btn btn-danger btn-sm" style="width:100%;justify-content:center;">🗑 Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div style="text-align:center;padding:60px 20px;font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:2px;color:rgba(0,245,255,0.3);">
+    NO REGISTRATIONS FOUND
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

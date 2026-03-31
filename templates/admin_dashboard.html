@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard – CYBER TANK{% endblock %}
+
+{% block content %}
+<div class="container-wide" style="padding-bottom:50px;">
+
+  <div class="page-header">
+    <div class="page-title" style="font-size:clamp(24px,5vw,40px);">ADMIN DASHBOARD</div>
+    <div class="page-sub">// CYBER TANK Event Control Center //</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Stats cards -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:30px;">
+    {% for icon, label, value, color in [
+      ('📝', 'Total Registrations', total, 'var(--cyan)'),
+      ('⏳', 'Pending', pending, '#ffc000'),
+      ('✅', 'Confirmed', confirmed, 'var(--green)'),
+      ('📊', 'PPTs Submitted', ppts, 'var(--blue)'),
+    ] %}
+    <div class="cyber-card" style="text-align:center;">
+      <div style="font-size:28px;margin-bottom:8px;">{{ icon }}</div>
+      <div style="font-family:'Orbitron',monospace;font-size:clamp(24px,4vw,36px);font-weight:900;color:{{ color }};text-shadow:0 0 15px {{ color }};">{{ value }}</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(0,245,255,0.45);margin-top:4px;">{{ label }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Revenue card -->
+  <div class="cyber-card" style="text-align:center;margin-bottom:30px;padding:24px;" id="revenueCard">
+    <div style="font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:3px;color:rgba(0,245,255,0.5);margin-bottom:8px;">// REVENUE COLLECTED //</div>
+    <div class="prize-amount" id="revenueAmt">Loading...</div>
+    <div style="font-family:'Rajdhani',sans-serif;font-size:14px;color:rgba(220,240,255,0.5);margin-top:6px;" id="revBreakdown"></div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="section-title"><span>Quick Actions</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:30px;">
+    <a href="{{ url_for('admin_registrations') }}" class="btn btn-primary"><span>📝 All Registrations</span></a>
+    <a href="{{ url_for('admin_registrations', status='pending') }}" class="btn btn-secondary">⏳ Pending ({{ pending }})</a>
+    <a href="{{ url_for('admin_ppts') }}" class="btn btn-secondary">📊 View PPTs ({{ ppts }})</a>
+    <a href="{{ url_for('admin_logout') }}" class="btn btn-danger">🔓 Logout</a>
+  </div>
+
+  <!-- Recent registrations -->
+  <div class="section-title"><span>Recent Registrations</span></div>
+  <div style="overflow-x:auto;">
+    <table class="cyber-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Type</th>
+          <th>Idea</th>
+          <th>Status</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for reg in recent %}
+        <tr>
+          <td style="color:var(--cyan);font-family:'Share Tech Mono',monospace;">{{ reg.id }}</td>
+          <td><strong>{{ reg.name }}</strong></td>
+          <td style="font-size:13px;color:rgba(200,230,255,0.6);">{{ reg.email }}</td>
+          <td><span style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--cyan);">{{ reg.team_type.upper() }}</span></td>
+          <td style="font-size:13px;">{{ reg.idea_title[:40] }}{{ '...' if reg.idea_title|length > 40 else '' }}</td>
+          <td><span class="badge badge-{{ reg.status }}">{{ reg.status }}</span></td>
+          <td style="font-size:12px;color:rgba(200,230,255,0.4);font-family:'Share Tech Mono',monospace;">{{ reg.created_at.strftime('%d %b %H:%M') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" style="text-align:center;color:rgba(0,245,255,0.35);padding:30px;font-family:'Share Tech Mono',monospace;">NO REGISTRATIONS YET</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align:center;margin-top:16px;">
+    <a href="{{ url_for('admin_registrations') }}" class="btn btn-secondary btn-sm">View All Registrations →</a>
+  </div>
+</div>
+
+<script>
+// Load revenue stats
+fetch('/admin/stats')
+  .then(r => r.json())
+  .then(d => {
+    document.getElementById('revenueAmt').textContent = '₹' + d.revenue.toLocaleString('en-IN');
+    document.getElementById('revBreakdown').textContent =
+      `Solo ×${d.solo}  ·  Duo ×${d.duo}  ·  Team ×${d.team}  →  ${d.total} registrations`;
+  });
+</script>
+{% endblock %}
